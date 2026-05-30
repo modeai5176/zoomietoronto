@@ -16,6 +16,14 @@ export default function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(2)
   const isPageLoaded = usePageLoaded()
 
+  const handleThumbnailClick = (index: number) => {
+    setActiveIndex(index)
+
+    if (typeof window !== 'undefined' && 'vibrate' in navigator) {
+      navigator.vibrate(12)
+    }
+  }
+
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
@@ -122,7 +130,7 @@ export default function HeroSection() {
             return (
               <button
                 key={image.id}
-                onClick={() => setActiveIndex(index)}
+                onClick={() => handleThumbnailClick(index)}
                 className={`group relative flex-shrink-0 overflow-hidden transition-all duration-500 ease-in-out snap-center ${isActive
                     ? "w-24 sm:w-36 md:w-48 h-16 sm:h-24 md:h-32 border-[1.5px] border-white/80"
                     : "w-12 sm:w-16 md:w-24 h-8 sm:h-12 md:h-20 border border-white/40 hover:border-white/70"
