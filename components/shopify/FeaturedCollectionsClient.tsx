@@ -33,7 +33,58 @@ export function FeaturedCollectionsClient({ collections }: { collections: Shopif
           <div className="w-12 h-0.5 bg-accent" />
         </motion.div>
 
-        <div className="flex h-[34rem] w-full overflow-hidden rounded-lg border border-border bg-secondary/30">
+        <div className="grid gap-5 md:hidden">
+          {displayCollections.map((collection, index) => {
+            const image = getCollectionImage(collection)
+
+            return (
+              <motion.article
+                key={collection.id}
+                className="overflow-hidden rounded-sm border border-border bg-background"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.05 }}
+                viewport={{ once: true, margin: '-10% 0px' }}
+              >
+                <div className="relative aspect-[4/5] bg-secondary">
+                  {image ? (
+                    <Image
+                      src={image.url}
+                      alt={image.altText ?? collection.title}
+                      fill
+                      sizes="100vw"
+                      className="object-cover"
+                      priority={index === 0}
+                    />
+                  ) : (
+                    <div className="absolute inset-0 bg-muted" />
+                  )}
+                </div>
+
+                <div className="p-5">
+                  <p className="mb-2 text-[0.68rem] font-medium uppercase tracking-[0.22em] text-foreground/50">
+                    Collection {String(index + 1).padStart(2, '0')}
+                  </p>
+                  <h3 className="mb-3 text-2xl font-serif font-semibold leading-tight text-foreground">
+                    {collection.title}
+                  </h3>
+                  <p className="mb-5 text-sm leading-6 text-foreground/70">
+                    {collection.description || 'A curated edit from the Zoomie Toronto catalog.'}
+                  </p>
+                  <Link
+                    href={`/collections/${collection.handle}`}
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-foreground px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] text-background transition-colors hover:bg-foreground/88"
+                  >
+                    Explore
+                    <ArrowRight size={15} />
+                  </Link>
+                </div>
+              </motion.article>
+            )
+          })}
+        </div>
+
+        <div className="hidden h-[34rem] w-full overflow-hidden rounded-lg border border-border bg-secondary/30 md:flex">
           {displayCollections.map((collection, index) => {
             const image = getCollectionImage(collection)
             const isActive = activeIndex === index

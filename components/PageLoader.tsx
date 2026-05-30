@@ -153,7 +153,7 @@ export function PageLoader({ onDone }: { onDone?: () => void }) {
 
       <div
         ref={logoRef}
-        className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-6 px-5 text-center pointer-events-none"
+        className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-5 px-6 text-center pointer-events-none sm:gap-6"
         style={{ opacity: 0 }}
       >
         <h1
@@ -161,11 +161,13 @@ export function PageLoader({ onDone }: { onDone?: () => void }) {
           className="select-none uppercase"
           style={{
             fontFamily: 'var(--font-serif), Playfair Display, Georgia, serif',
-            fontSize: 'clamp(3.25rem, 10vw, 10.5rem)',
+            maxWidth: 'calc(100vw - 3rem)',
+            fontSize: 'clamp(2.4rem, 12vw, 10.5rem)',
             fontWeight: 700,
-            lineHeight: 0.9,
+            lineHeight: 0.95,
             color: 'rgba(0,0,0,0.94)',
             textShadow: '0 24px 70px rgba(0,0,0,0.1)',
+            textWrap: 'balance',
           }}
         >
           ZOOMIE TORONTO
@@ -205,11 +207,11 @@ export function PageLoader({ onDone }: { onDone?: () => void }) {
 
       <div
         ref={countRef}
-        className="absolute bottom-6 right-6 z-10 pointer-events-none select-none tabular-nums"
+        className="absolute bottom-9 right-4 z-10 pointer-events-none select-none tabular-nums sm:bottom-6 sm:right-6"
         style={{
           fontFamily: 'var(--font-sans), system-ui, sans-serif',
           fontWeight: 900,
-          fontSize: 'clamp(4rem, 10vw, 8rem)',
+          fontSize: 'clamp(3.4rem, 18vw, 8rem)',
           letterSpacing: '0',
           lineHeight: 1,
           color: 'rgba(0,0,0,0.82)',
@@ -219,7 +221,7 @@ export function PageLoader({ onDone }: { onDone?: () => void }) {
       </div>
 
       <div
-        className="absolute bottom-7 left-6 z-10 pointer-events-none"
+        className="absolute bottom-8 left-4 z-10 pointer-events-none sm:bottom-7 sm:left-6"
         style={{
           fontFamily: 'var(--font-sans), system-ui, sans-serif',
           fontSize: '0.5rem',
