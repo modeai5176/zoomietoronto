@@ -27,10 +27,11 @@ export default async function BestsellersSection() {
         </div>
 
         <div className="flex justify-center mt-20">
-          <Link href="/shop">
-            <button className="px-12 py-4 border-2 border-foreground text-foreground rounded-sm font-medium tracking-wide hover:bg-foreground hover:text-background transition-all">
-              View All Dresses & Outerwear
-            </button>
+          <Link
+            href="/shop"
+            className="px-12 py-4 border-2 border-foreground text-foreground rounded-sm font-medium tracking-wide hover:bg-foreground hover:text-background transition-all"
+          >
+            View All Dresses & Outerwear
           </Link>
         </div>
       </div>

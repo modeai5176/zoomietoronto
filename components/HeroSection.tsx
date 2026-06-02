@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { motion, AnimatePresence, Variants } from 'framer-motion'
 import { usePageLoaded } from '@/components/PageLoadProvider'
 
@@ -106,12 +107,18 @@ export default function HeroSection() {
             variants={itemVariants}
             className="flex flex-col sm:flex-row gap-4"
           >
-            <button className="bg-white text-black px-8 py-3.5 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+            <Link
+              href="/collections"
+              className="bg-white text-black px-8 py-3.5 rounded-full font-semibold hover:bg-gray-100 transition-colors"
+            >
               See all collections
-            </button>
-            <button className="bg-white/20 backdrop-blur-sm border border-white/20 text-white px-8 py-3.5 rounded-full font-semibold hover:bg-white/30 transition-colors">
+            </Link>
+            <Link
+              href="/contact"
+              className="bg-white/20 backdrop-blur-sm border border-white/20 text-white px-8 py-3.5 rounded-full font-semibold hover:bg-white/30 transition-colors"
+            >
               Contact us
-            </button>
+            </Link>
           </motion.div>
         </motion.div>
       </div>

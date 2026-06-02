@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 
@@ -89,14 +90,13 @@ export default function EditorialSection() {
             </motion.div>
 
             {/* CTA */}
-            <motion.button
+            <Link
+              href="/about"
               className="inline-flex items-center gap-3 px-8 py-4 bg-foreground text-background rounded-sm font-medium tracking-wide hover:bg-opacity-90 transition-all"
-              whileHover={{ x: 2 }}
-              whileTap={{ scale: 0.98 }}
             >
               Read Our Story
               <ArrowRight size={16} />
-            </motion.button>
+            </Link>
           </motion.div>
         </div>
       </div>

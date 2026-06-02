@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
@@ -18,9 +18,12 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 100)
+      setIsScrolled(window.scrollY > 80)
     }
-    window.addEventListener('scroll', handleScroll)
+
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
@@ -31,20 +34,20 @@ export default function Navbar() {
     { label: 'Blogs', href: '/blogs' },
     { label: 'Contact', href: '/contact' },
   ]
+  const isTransparentHomeNav = isHomePage && !isScrolled
+  const iconHoverClass = isTransparentHomeNav ? 'hover:bg-white/10' : 'hover:bg-foreground/10'
 
   return (
     <>
       <motion.nav
         className={`fixed left-0 right-0 z-40 transition-all duration-500 ${
           isHomePage
-            ? isScrolled 
-              ? 'top-10 bg-background/95 backdrop-blur-md shadow-sm text-foreground' 
-              : 'top-10 bg-transparent text-white'
+            ? isScrolled
+              ? 'top-10 bg-background/95 backdrop-blur-md shadow-sm text-foreground'
+              : 'top-10 bg-transparent text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)]'
             : 'top-0 bg-background/95 backdrop-blur-md shadow-sm text-foreground'
         }`}
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
+        initial={false}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
@@ -76,18 +79,23 @@ export default function Navbar() {
             <div className="flex-1 flex items-center justify-end gap-4">
               <motion.button
                 whileHover={{ scale: 1.05 }}
-                className="hidden sm:inline-flex p-2 hover:bg-white/10 rounded-lg transition-colors"
+                className={`hidden sm:inline-flex p-2 rounded-lg transition-colors ${iconHoverClass}`}
                 onClick={() => setIsSearchOpen(true)}
                 aria-label="Search products"
               >
                 <Search size={18} />
               </motion.button>
-              <motion.button whileHover={{ scale: 1.05 }} className="hidden sm:inline-flex p-2 hover:bg-white/10 rounded-lg transition-colors">
-                <Heart size={18} />
-              </motion.button>
+              <Link href="/shop" aria-label="Browse shop">
+                <motion.span
+                  whileHover={{ scale: 1.05 }}
+                  className={`hidden sm:inline-flex p-2 rounded-lg transition-colors ${iconHoverClass}`}
+                >
+                  <Heart size={18} />
+                </motion.span>
+              </Link>
               <motion.button
                 whileHover={{ scale: 1.05 }}
-                className="p-2 hover:bg-white/10 rounded-lg transition-colors relative"
+                className={`p-2 rounded-lg transition-colors relative ${iconHoverClass}`}
                 onClick={openCart}
                 aria-label="Open cart"
               >
@@ -98,9 +106,14 @@ export default function Navbar() {
                   </span>
                 )}
               </motion.button>
-              <motion.button whileHover={{ scale: 1.05 }} className="hidden sm:inline-flex p-2 hover:bg-white/10 rounded-lg transition-colors">
-                <User size={18} />
-              </motion.button>
+              <Link href="/contact" aria-label="Contact customer care">
+                <motion.span
+                  whileHover={{ scale: 1.05 }}
+                  className={`hidden sm:inline-flex p-2 rounded-lg transition-colors ${iconHoverClass}`}
+                >
+                  <User size={18} />
+                </motion.span>
+              </Link>
               <button className="md:hidden" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
                 <Menu size={20} />
               </button>
