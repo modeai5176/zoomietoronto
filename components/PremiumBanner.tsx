@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 
@@ -39,14 +40,13 @@ export default function PremiumBanner() {
             Introducing our most coveted collection—timeless dresses and exceptional outerwear crafted for women who understand that true luxury is an investment in beauty and quality.
           </p>
 
-          <motion.button
+          <Link
+            href="/collections"
             className="inline-flex items-center gap-3 bg-white text-amber-900 px-10 py-4 rounded-sm font-medium tracking-wide hover:bg-amber-50 transition-all shadow-lg hover:shadow-xl"
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.98 }}
           >
             Explore Now
             <ArrowRight size={16} />
-          </motion.button>
+          </Link>
         </motion.div>
       </motion.div>
 
